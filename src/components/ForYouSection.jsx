@@ -5,7 +5,9 @@ import { colors, fonts } from '../lib/theme';
 export default function ForYouSection() {
   return (
     <View style={{ gap: 12 }}>
-      <Text accessibilityRole="header" style={styles.title}>Para ti</Text>
+      <Text accessibilityRole="header" style={styles.title}>
+        Para ti
+      </Text>
       <View style={styles.card}>
         <View style={styles.accent} />
         <View style={{ flex: 1, gap: 5 }}>
@@ -18,7 +20,14 @@ export default function ForYouSection() {
 }
 const styles = StyleSheet.create({
   title: { fontFamily: fonts.bold, fontSize: 17, color: colors.text },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 9, backgroundColor: colors.card },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 14,
+    borderRadius: 9,
+    backgroundColor: colors.card,
+  },
   accent: { width: 3, height: 34, borderRadius: 2, backgroundColor: colors.primary },
   text: { fontFamily: fonts.regular, fontSize: 12, color: colors.text },
   caption: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted },

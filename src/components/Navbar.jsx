@@ -1,11 +1,12 @@
 import { View, StyleSheet } from 'react-native';
 import NavItems from './NavItems';
+import Header from './Header';
 import { colors } from '../lib/theme';
 
-/** esMovil adapta el menú. actual indica la pantalla activa. */
-export default function Navbar({ esMovil = false, actual = 'Inicio' }) {
+export default function Navbar({ esMovil = false, actual = 'Inicio', mostrarLogo = false }) {
   return (
     <View style={[styles.navbar, esMovil ? styles.mobile : styles.desktop]}>
+      {mostrarLogo && !esMovil && <Header />}
       <NavItems esMovil={esMovil} actual={actual} />
     </View>
   );

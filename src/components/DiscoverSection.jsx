@@ -3,8 +3,13 @@ import SectionHeader from './SectionHeader';
 import ArtistCard from './ArtistCard';
 import { colors, fonts } from '../lib/theme';
 
-/* artistas es la lista visible. onLimpiar restablece los filtros si no hay resultados. */
-export default function DiscoverSection({ artistas = [], esMovil = false, titulo = 'Descubrimientos', onVerTodos, onLimpiar }) {
+export default function DiscoverSection({
+  artistas = [],
+  esMovil = false,
+  titulo = 'Descubrimientos',
+  onVerTodos,
+  onLimpiar,
+}) {
   const tarjetas = artistas.map((artista) => (
     <ArtistCard key={artista.id} {...artista} esMovil={esMovil} />
   ));
@@ -15,13 +20,21 @@ export default function DiscoverSection({ artistas = [], esMovil = false, titulo
         <View style={styles.empty}>
           <Text style={styles.emptyText}>No hay artistas con ese nombre y género.</Text>
           {onLimpiar && (
-            <Pressable accessibilityRole="button" onPress={onLimpiar} style={{ paddingVertical: 12 }}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={onLimpiar}
+              style={{ paddingVertical: 12 }}
+            >
               <Text style={styles.reset}>Limpiar filtros</Text>
             </Pressable>
           )}
         </View>
       ) : esMovil ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cards}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.cards}
+        >
           {tarjetas}
         </ScrollView>
       ) : (
